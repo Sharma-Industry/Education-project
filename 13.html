@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Fundamentals - CS Academy</title>
+    <link rel="stylesheet" href="12.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        /* Additional styles specific to course pages */
+        .course-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .course-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        .info-item i {
+            margin-right: 10px;
+        }
+
+        .course-navigation {
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .course-nav {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 0 20px;
+        }
+
+        .course-nav a {
+            padding: 15px 20px;
+            white-space: nowrap;
+            color: #333;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .course-nav a:hover, .course-nav a.active {
+            color: #4CAF50;
+            border-bottom-color: #4CAF50;
+        }
+
+        .course-content {
+            padding: 50px 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .module {
+            margin-bottom: 60px;
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .module-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .module-title {
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .submodule {
+            margin-bottom: 40px;
+        }
+
+        .submodule-title {
+            font-size: 1.4rem;
+            color: #444;
+            margin-bottom: 15px;
+            padding-left: 55px;
+        }
+
+        .content-block {
+            margin-bottom: 25px;
+        }
+
+        .content-block p {
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .content-block ul, .content-block ol {
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-block ul li, .content-block ol li {
+            margin-bottom: 10px;
+            list-style-type: disc;
+            color: #444;
+        }
+
+        .content-block ol li {
+            list-style-type: decimal;
+        }
+
+        .code-example {
+            margin: 25px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: #282c34;
+            color: white;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .code-header .language {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        pre {
+            margin: 0;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            padding: 15px;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .code-explanation {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .code-explanation h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .note-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .note-box h4 {
+            display: flex;
+            align-items: center;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+
+        .note-box h4 i {
+            margin-right: 10px;
+        }
+
+        .note-box p {
+            color: #333;
+        }
+
+        .practice-exercise {
+            background-color: #f5f5f5;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        .practice-exercise h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .practice-exercise h3 i {
+            margin-right: 10px;
+            color: #4CAF50;
+        }
+
+        .exercise-description {
+            margin-bottom: 20px;
+        }
+
+        .solution-toggle {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .solution-content {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .course-navigation-bottom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid #4CAF50;
+            border-radius: 5px;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .nav-btn.prev i {
+            margin-right: 10px;
+        }
+
+        .nav-btn.next i {
+            margin-left: 10px;
+        }
+
+        .progress-section {
+            background-color: #f8f9fa;
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            width: 10%; /* Adjust based on progress */
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .course-header h1 {
+                font-size: 2rem;
+            }
+            
+            .course-info {
+                gap: 15px;
+            }
+            
+            .info-item {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .module-title {
+                font-size: 1.5rem;
+            }
+            
+            .submodule-title {
+                font-size: 1.2rem;
+                padding-left: 20px;
+            }
+            
+            .course-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Navigation Bar -->
+   <nav class="navbar">
+    <div class="logo">
+        <h1>AP<span>Academy</span></h1>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <i class="fas fa-times" id="closeMenu"></i>
+        <ul>
+            <li><a href="12.html">Home</a></li>
+            <li><a href="12.html#courses">Courses</a></li>
+            <li><a href="12.html#tutorials">Tutorials</a></li>
+            <li><a href="12.html#roadmap">Learning Path</a></li>
+            <li><a href="12.html#tools">Tools</a></li>
+            <li><a href="12.html#contact">Contact</a></li>
+        </ul>
+    </div>
+    <i class="fas fa-bars" id="menuIcon"></i>
+</nav>
+
+    <!-- Course Header -->
+    <header class="course-header">
+        <h1>Programming Fundamentals</h1>
+        <p>Learn the basic concepts of programming and problem-solving using computers</p>
+        <div class="course-info">
+            <div class="info-item">
+                <i class="fas fa-book"></i>
+                <span>12 Modules</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>24 Hours</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-signal"></i>
+                <span>Beginner Level</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>10,000+ Students</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Navigation -->
+    <div class="course-navigation">
+        <div class="course-nav">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#module1">Variables & Data Types</a>
+            <a href="#module2">Control Structures</a>
+            <a href="#module3">Functions</a>
+            <a href="#module4">Arrays & Collections</a>
+            <a href="#resources">Resources</a>
+        </div>
+    </div>
+
+    <!-- Course Progress -->
+    <div class="progress-section">
+        <h3>Your Progress</h3>
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="progress-text">
+            <span>Module 1 of 12 (8% complete)</span>
+        </div>
+    </div>
+
+    <!-- Course Content -->
+    <div class="course-content">
+        <!-- Overview Section -->
+        <section class="module" id="overview">
+            <div class="module-header">
+                <div class="module-number">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="module-title">Course Overview</h2>
+            </div>
+            <div class="content-block">
+                <p>Welcome to Programming Fundamentals! This course introduces you to the core concepts of programming that apply across all programming languages. Whether you're interested in web development, mobile apps, data science, or any other field of computing, these foundational skills will serve as your building blocks.</p>
+                
+                <p>Throughout this course, you'll learn not just how to write code, but how to think like a programmer. You'll develop problem-solving skills that enable you to break down complex tasks into manageable steps, and then express those steps in code that a computer can execute.</p>
+                
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li><strong>Variables and Data Types:</strong> How to store and manipulate different kinds of data</li>
+                    <li><strong>Control Structures:</strong> How to control the flow of program execution with conditions and loops</li>
+                    <li><strong>Functions:</strong> How to organize code into reusable, modular pieces</li>
+                    <li><strong>Arrays and Collections:</strong> How to work with collections of data</li>
+                    <li><strong>Basic Algorithms:</strong> How to solve common programming problems efficiently</li>
+                    <li><strong>Object-Oriented Concepts:</strong> Introduction to classes, objects, and OOP principles</li>
+                </ul>
+                
+                <h3>Prerequisites</h3>
+                <p>This course assumes no prior programming experience. All you need is:</p>
+                <ul>
+                    <li>Basic computer skills (ability to use a web browser and text editor)</li>
+                    <li>Logical thinking and problem-solving aptitude</li>
+                    <li>Curiosity and willingness to learn</li>
+                </ul>
+                
+                <h3>Course Structure</h3>
+                <p>Each module in this course includes:</p>
+                <ul>
+                    <li>Concept explanations with clear examples</li>
+                    <li>Code samples in multiple programming languages</li>
+                    <li>Practice exercises to reinforce your learning</li>
+                    <li>Quizzes to test your understanding</li>
+                    <li>A mini-project to apply what you've learned</li>
+                </ul>
+                
+                <div class="note-box">
+                    <h4><i class="fas fa-lightbulb"></i> Learning Tip</h4>
+                    <p>Programming is a skill that requires practice. Don't just read the material—actively code along with the examples and complete all exercises. The more you code, the more comfortable you'll become.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 1: Variables and Data Types -->
+        <section class="module" id="module1">
+            <div class="module-header">
+                <div class="module-number">1</div>
+                <h2 class="module-title">Variables and Data Types</h2>
+            </div>
+            
+            <div class="submodule">
+                <h3 class="submodule-title">Introduction to Variables</h3>
+                <div class="content-block">
+                    <p>Variables are one of the most fundamental concepts in programming. They allow us to store data that can be used and manipulated throughout our program. Think of a variable as a labeled container that holds a value.</p>
+                    
+                    <p>Every variable in a program has three main components:</p>
+                    <ul>
+                        <li><strong>Name:</strong> How we refer to the variable in our code</li>
+                        <li><strong>Value:</strong> The data stored in the variable</li>
+                        <li><strong>Type:</strong> What kind of data the variable can hold</li>
+                    </ul>
+                    
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Variables in JavaScript</span>
+                            <span class="language">JavaScript</span>
+                        </div>
+                        <pre><code class="language-javascript">
+// Declaring variables
+let age = 25;          // A number
+let name = "John";     // A string (text)
+let isStudent = true;  // A boolean (true/false)
+
+// Using variables
+console.log("Hello, " + name + "!");
+console.log("Age: " + age);
+console.log("Student: " + isStudent);
+
+// Updating variables
+age = age + 1;  // Increase age by 1
+console.log("Next year, you will be " + age);
+                        </code></pre>
+                    </div>
+                    
+                    <div class="code-explanation">
+                        <h4>Explanation:</h4>
+                        <p>In this example, we declare three variables with different types of data:</p>
+                        <ul>
+                            <li><code>age</code> stores a number (25)</li>
+                            <li><code>name</code> stores a string ("John")</li>
+                            <li><code>isStudent</code> stores a boolean (true)</li>
+                        </ul>
+                        <p>We then use these variables to display information and update the <code>age</code> variable by adding 1 to it.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="submodule">
+                <h3 class="submodule-title">Common Data Types</h3>
+                <div class="content-block">
+                    <p>Different programming languages may have different data types, but most languages include these common types:</p>
+                    
+                    <ul>
+                        <li><strong>Integers:</strong> Whole numbers without decimal points (e.g., 1, 42, -7)</li>
+                        <li><strong>Floating-point:</strong> Numbers with decimal points (e.g., 3.14, -0.5, 2.0)</li>
+                        <li><strong>Strings:</strong> Text data enclosed in quotes (e.g., "Hello", 'World')</li>
+                        <li><strong>Booleans:</strong> Logical values that are either true or false</li>
+                        <li><strong>Null/Undefined:</strong> Special values indicating absence of data</li>
+                    </ul>
+                    
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Data Types in Python</span>
+                            <span class="language">Python</span>
+                        </div>
+                        <pre><code class="language-python">
+# Integers
+age = 25
+count = -10
+
+# Floating-point numbers
+pi = 3.14159
+temperature = -2.5
+
+# Strings
+name = "Alice"
+message = 'Hello, world!'
+
+# Booleans
+is_valid = True
+has_completed = False
+
+# None (Python's version of null)
+result = None
+
+# Checking the type of a variable
+print(type(age))      # <class 'int'>
+print(type(pi))       # <class 'float'>
+print(type(name))     # <class 'str'>
+print(type(is_valid)) # <class 'bool'>
+print(type(result))   # <class 'NoneType'>
+                        </code></pre>
+                    </div>
+                    
+                    <div class="note-box">
+                        <h4><i class="fas fa-exclamation-circle"></i> Important Note</h4>
+                        <p>Some programming languages are "statically typed," meaning you must declare a variable's type when you create it, and that type cannot change. Other languages are "dynamically typed," allowing variables to change types during program execution.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="submodule">
+                <h3 class="submodule-title">Variable Naming Rules</h3>
+                <div class="content-block">
+                    <p>When naming variables, you must follow certain rules that are common across most programming languages:</p>
+                    
+                    <ul>
+                        <li>Variable names can contain letters, digits, and some special characters (like underscore)</li>
+                        <li>Variable names must begin with a letter or underscore, not a digit</li>
+                        <li>Variable names are case-sensitive (e.g., <code>score</code> and <code>Score</code> are different variables)</li>
+                        <li>Variable names cannot be the same as reserved keywords in the language (e.g., <code>if</code>, <code>while</code>, <code>class</code>)</li>
+                    </ul>
+                    
+                    <h4>Variable Naming Conventions</h4>
+                    <p>Beyond the basic rules, there are also conventions (best practices) for naming variables:</p>
+                    
+                    <ul>
+                        <li>Use meaningful names that describe the purpose of the variable</li>
+                        <li>Use camelCase (e.g., <code>studentAge</code>) or snake_case (e.g., <code>student_age</code>) consistently</li>
+                        <li>For constant values, use UPPERCASE_WITH_UNDERSCORES (e.g., <code>MAX_SCORE</code>)</li>
+                        <li>Avoid overly short names (like <code>x</code>, <code>y</code>) except for simple loop counters</li>
+                    </ul>
+                    
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Good vs. Bad Variable Names</span>
+                            <span class="language">JavaScript</span>
+                        </div>
+                        <pre><code class="language-javascript">
+// Poor variable names
+let a = 10;
+let xyz = "John Smith";
+let flag = true;
+
+// Better variable names
+let age = 10;
+let fullName = "John Smith";
+let isActive = true;
+
+// Constants (values that don't change)
+const MAX_USERS = 100;
+const PI = 3.14159;
+const SERVICE_URL = "https://api.example.com/v1";
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practice-exercise">
+                <h3><i class="fas fa-laptop-code"></i> Practice Exercise: Temperature Converter</h3>
+                <div class="exercise-description">
+                    <p>Create a program that converts temperatures between Celsius and Fahrenheit using the following formulas:</p>
+                    <ul>
+                        <li>Celsius to Fahrenheit: F = C × 9/5 + 32</li>
+                        <li>Fahrenheit to Celsius: C = (F - 32) × 5/9</li>
+                    </ul>
+                    <p>Your program should:</p>
+                    <ol>
+                        <li>Store a Celsius temperature in a variable</li>
+                        <li>Convert it to Fahrenheit and store the result in another variable</li>
+                        <li>Display the original and converted temperatures</li>
+                        <li>Then do the same for a Fahrenheit temperature to Celsius conversion</li>
+                    </ol>
+                </div>
+                
+                <button class="solution-toggle" onclick="toggleSolution('solution1')">Show Solution</button>
+                
+                <div id="solution1" class="solution-content">
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Temperature Converter Solution</span>
+                            <span class="language">JavaScript</span>
+                        </div>
+                        <pre><code class="language-javascript">
+// Celsius to Fahrenheit
+let celsiusTemp = 25;  // 25°C
+let fahrenheitTemp = celsiusTemp * 9/5 + 32;
+
+console.log(celsiusTemp + "°C is equal to " + fahrenheitTemp + "°F");
+
+// Fahrenheit to Celsius
+let fahrenheitTemp2 = 98.6;  // 98.6°F
+let celsiusTemp2 = (fahrenheitTemp2 - 32) * 5/9;
+
+console.log(fahrenheitTemp2 + "°F is equal to " + celsiusTemp2 + "°C");
+                        </code></pre>
+                    </div>
+                    
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span>Temperature Converter Solution</span>
+                            <span class="language">Python</span>
+                        </div>
+                        <pre><code class="language-python">
+# Celsius to Fahrenheit
+celsius_temp = 25  # 25°C
+fahrenheit_temp = celsius_temp * 9/5 + 32
+
+print(f"{celsius_temp}°C is equal to {fahrenheit_temp}°F")
+
+# Fahrenheit to Celsius
+fahrenheit_temp2 = 98.6  # 98.6°F
+celsius_temp2 = (fahrenheit_temp2 - 32) * 5/9
+
+print(f"{fahrenheit_temp2}°F is equal to {celsius_temp2}°C")
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2: Control Structures Preview -->
+        <section class="module" id="module2">
+            <div class="module-header">
+                <div class="module-number">2</div>
+                <h2 class="module-title">Control Structures</h2>
+            </div>
+            
+            <div class="content-block">
+                <p>Control structures allow you to control the flow of program execution. They determine which code blocks are executed and in what order, based on certain conditions or for a specific number of times.</p>
+                
+                <p>This module covers:</p>
+                <ul>
+                    <li>Conditional statements (if, else if, else)</li>
+                    <li>Switch/case statements</li>
+                    <li>Loops (for, while, do-while)</li>
+                    <li>Break and continue statements</li>
+                    <li>Nested control structures</li>
+                </ul>
+                
+                <div class="note-box">
+                    <h4><i class="fas fa-lock"></i> Module Locked</h4>
+                    <p>This module will be unlocked after you complete Module 1. Continue working through the Variables and Data Types module to gain access.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Navigation Bottom -->
+        <div class="course-navigation-bottom">
+            <a href="12.html#courses" class="nav-btn prev">
+                <i class="fas fa-arrow-left"></i>
+                Back to Courses
+            </a>
+            <a href="#module2" class="nav-btn next">
+                Next Module
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>About CS Academy</h3>
+                <p>CS Academy is a comprehensive computer science learning platform dedicated to providing high-quality educational resources for students at all levels - from beginners to advanced learners.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="12.html">Home</a></li>
+                    <li><a href="12.html#courses">Courses</a></li>
+                    <li><a href="12.html#tutorials">Tutorials</a></li>
+                    <li><a href="12.html#roadmap">Learning Path</a></li>
+                    <li><a href="12.html#tools">Tools</a></li>
+                    <li><a href="12.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-courses">
+                <h3>Popular Courses</h3>
+                <ul>
+                    <li><a href="#">Programming Fundamentals</a></li>
+                    <li><a href="#">Data Structures</a></li>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Machine Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> contact@APacademy.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AP Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for the DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Navigation Menu
+            const menuIcon = document.getElementById('menuIcon');
+            const closeMenu = document.getElementById('closeMenu');
+            const navLinks = document.getElementById('navLinks');
+            const navItems = document.querySelectorAll('.nav-links ul li a');
+
+            // Open mobile menu
+            if (menuIcon) {
+                menuIcon.addEventListener('click', function() {
+                    navLinks.classList.add('active');
+                });
+            }
+
+            // Close mobile menu
+            if (closeMenu) {
+                closeMenu.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            }
+
+            // Close menu when clicking on nav links
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Course navigation active state
+            const courseNavLinks = document.querySelectorAll('.course-nav a');
+            
+            // Update active nav item based on scroll position
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.module');
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                courseNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scrolling for course navigation
+            courseNavLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Progress bar animation
+            animateProgressBar();
+        });
+
+        // Function to toggle solution visibility
+        function toggleSolution(solutionId) {
+            const solution = document.getElementById(solutionId);
+            const button = solution.previousElementSibling;
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                button.textContent = 'Show Solution';
+            } else {
+                solution.style.display = 'block';
+                button.textContent = 'Hide Solution';
+            }
+        }
+
+        // Function to animate the progress bar
+        function animateProgressBar() {
+            const progressBar = document.querySelector('.progress-bar');
+            
+            if (progressBar) {
+                // Simulating progress - in a real app, this would come from user data
+                let width = 0;
+                const targetWidth = 8; // 8% as indicated in the HTML
+                
+                const interval = setInterval(function() {
+                    if (width >= targetWidth) {
+                        clearInterval(interval);
+                    } else {
+                        width++;
+                        progressBar.style.width = width + '%';
+                    }
+                }, 20);
+            }
+        }
+    </script>
+</body>
+</html>

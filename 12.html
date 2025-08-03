@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Academy - Computer Science Learning Platform</title>
+    <link rel="stylesheet" href="12.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>AP<span>Academy</span></h1>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <i class="fas fa-times" id="closeMenu"></i>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#roadmap">Learning Path</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <i class="fas fa-bars" id="menuIcon"></i>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Learn Computer Science</h1>
+            <h2>From Basics to Advanced</h2>
+            <p>Comprehensive learning resources for computer science students at all levels</p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn primary-btn">Explore Courses</a>
+                <a href="#roadmap" class="btn secondary-btn">View Learning Path</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i0.wp.com/calmatters.org/wp-content/uploads/2020/12/online-learning.jpg?fit=2216%2C1276&ssl=1" alt="Computer Science Learning">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Interactive Learning</h3>
+                    <p>Practice coding directly in your browser with interactive exercises and challenges</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Structured Curriculum</h3>
+                    <p>Follow a carefully designed learning path from fundamentals to advanced topics</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Real Projects</h3>
+                    <p>Build practical projects that enhance your portfolio and demonstrate your skills</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Expert Guidance</h3>
+                    <p>Learn from comprehensive tutorials with explanations and examples</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Computer Science Courses</h2>
+                <p>Explore our comprehensive range of computer science topics</p>
+            </div>
+            <div class="course-filter">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="beginner">Beginner</button>
+                <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+                <button class="filter-btn" data-filter="advanced">Advanced</button>
+            </div>
+            <div class="courses-container">
+                <!-- Programming Fundamentals -->
+                <div class="course-card" data-category="beginner">
+                    <div class="course-img">
+                        <img src="https://lms.smu.edu.ph/pluginfile.php/300248/course/overviewfiles/e0de6882-c5d1-43f3-99e0-17e386489dca-9c3bda2df48f.jpg" alt="Programming Fundamentals">
+                        <div class="course-level">Beginner</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Programming Fundamentals</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 12 Modules</span>
+                            <span><i class="fas fa-clock"></i> 24 Hours</span>
+                        </div>
+                        <p>Learn the basic concepts of programming including variables, data types, control structures, and functions.</p>
+                        <div class="course-topics">
+                            <span>Variables</span>
+                            <span>Data Types</span>
+                            <span>Control Flow</span>
+                            <span>Functions</span>
+                        </div>
+                        <a href="13.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Data Structures -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-img">
+                        <img src="https://cdn.educba.com/academy/wp-content/uploads/2019/12/what-is-data-structure.jpg" alt="Data Structures">
+                        <div class="course-level">Intermediate</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Data Structures</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 10 Modules</span>
+                            <span><i class="fas fa-clock"></i> 20 Hours</span>
+                        </div>
+                        <p>Master essential data structures including arrays, linked lists, stacks, queues, trees, and graphs.</p>
+                        <div class="course-topics">
+                            <span>Arrays</span>
+                            <span>Linked Lists</span>
+                            <span>Trees</span>
+                            <span>Graphs</span>
+                        </div>
+                        <a href="data-structures.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Algorithms -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-img">
+                        <img src="https://www.investopedia.com/thmb/J33BG-Cf03bW8-O4kXJfuht3gHA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/algorithm-df9b57e8ea7c494b891da25987643fab.jpg" alt="Algorithms">
+                        <div class="course-level">Intermediate</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Algorithms</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 8 Modules</span>
+                            <span><i class="fas fa-clock"></i> 16 Hours</span>
+                        </div>
+                        <p>Learn to design and analyze algorithms for searching, sorting, and solving complex problems.</p>
+                        <div class="course-topics">
+                            <span>Search Algorithms</span>
+                            <span>Sort Algorithms</span>
+                            <span>Dynamic Programming</span>
+                            <span>Graph Algorithms</span>
+                        </div>
+                        <a href="algorithms.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-img">
+                        <img src="https://miro.medium.com/v2/resize:fit:1200/0*M4bxiCIjcTK-2Xr6.jpeg" alt="Web Development">
+                        <div class="course-level">Intermediate</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Web Development</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 15 Modules</span>
+                            <span><i class="fas fa-clock"></i> 30 Hours</span>
+                        </div>
+                        <p>Build responsive websites and web applications using HTML, CSS, JavaScript, and modern frameworks.</p>
+                        <div class="course-topics">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Frameworks</span>
+                        </div>
+                        <a href="web-development.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Database Systems -->
+                <div class="course-card" data-category="intermediate">
+                    <div class="course-img">
+                        <img src="https://res.cloudinary.com/instahippo/image/upload/c_fill,f_auto,g_center,h_447,w_670/v1634136887/products/solutions-page-storage-and-servers_dxsdg7.jpg" alt="Database Systems">
+                        <div class="course-level">Intermediate</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Database Systems</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 8 Modules</span>
+                            <span><i class="fas fa-clock"></i> 16 Hours</span>
+                        </div>
+                        <p>Learn database design, SQL, normalization, and how to build efficient database systems.</p>
+                        <div class="course-topics">
+                            <span>SQL</span>
+                            <span>Database Design</span>
+                            <span>Normalization</span>
+                            <span>Transactions</span>
+                        </div>
+                        <a href="database-systems.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Machine Learning -->
+                <div class="course-card" data-category="advanced">
+                    <div class="course-img">
+                        <img src="https://mvjce.edu.in/wp-content/uploads/2024/09/The-Future-of-Machine-Learning.jpg" alt="Machine Learning">
+                        <div class="course-level">Advanced</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Machine Learning</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 12 Modules</span>
+                            <span><i class="fas fa-clock"></i> 24 Hours</span>
+                        </div>
+                        <p>Explore supervised and unsupervised learning, neural networks, and practical ML applications.</p>
+                        <div class="course-topics">
+                            <span>Classification</span>
+                            <span>Regression</span>
+                            <span>Neural Networks</span>
+                            <span>Deep Learning</span>
+                        </div>
+                        <a href="machine-learning.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Operating Systems -->
+                <div class="course-card" data-category="advanced">
+                    <div class="course-img">
+                        <img src="https://miro.medium.com/v2/resize:fit:1024/1*5jgj8Qd9v4OrYBogxC-iwA.jpeg" alt="Operating Systems">
+                        <div class="course-level">Advanced</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Operating Systems</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 10 Modules</span>
+                            <span><i class="fas fa-clock"></i> 20 Hours</span>
+                        </div>
+                        <p>Understand how operating systems manage processes, memory, file systems, and device drivers.</p>
+                        <div class="course-topics">
+                            <span>Process Management</span>
+                            <span>Memory Management</span>
+                            <span>File Systems</span>
+                            <span>I/O Systems</span>
+                        </div>
+                        <a href="operating-systems.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+
+                <!-- Computer Networks -->
+                <div class="course-card" data-category="advanced">
+                    <div class="course-img">
+                        <img src="https://t4.ftcdn.net/jpg/00/79/28/79/360_F_79287972_PypVlaroUY5N6A0ZF3mxMQuZEoTfJw9Z.jpg" alt="Computer Networks">
+                        <div class="course-level">Advanced</div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Computer Networks</h3>
+                        <div class="course-info">
+                            <span><i class="fas fa-book"></i> 8 Modules</span>
+                            <span><i class="fas fa-clock"></i> 16 Hours</span>
+                        </div>
+                        <p>Learn about network protocols, architecture, Internet routing, and network security.</p>
+                        <div class="course-topics">
+                            <span>TCP/IP</span>
+                            <span>Routing</span>
+                            <span>Network Security</span>
+                            <span>Protocols</span>
+                        </div>
+                        <a href="computer-networks.html" class="btn course-btn">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section class="tutorials-section" id="tutorials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Programming Tutorials</h2>
+                <p>Step-by-step guides to help you learn programming languages</p>
+            </div>
+            <div class="tutorials-container">
+                <!-- HTML Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>HTML Tutorial</h3>
+                        <p>Learn to create the structure of web pages with HTML.</p>
+                        <div class="tutorial-topics">
+                            <span>HTML Basics</span>
+                            <span>Forms</span>
+                            <span>Semantic HTML</span>
+                            <span>Tables</span>
+                        </div>
+                        <a href="html-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+
+                <!-- CSS Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>CSS Tutorial</h3>
+                        <p>Style your web pages with CSS to make them visually appealing.</p>
+                        <div class="tutorial-topics">
+                            <span>CSS Basics</span>
+                            <span>Layout</span>
+                            <span>Animations</span>
+                            <span>Responsive Design</span>
+                        </div>
+                        <a href="css-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+
+                <!-- JavaScript Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>JavaScript Tutorial</h3>
+                        <p>Add interactivity to your websites with JavaScript.</p>
+                        <div class="tutorial-topics">
+                            <span>JS Basics</span>
+                            <span>DOM Manipulation</span>
+                            <span>Events</span>
+                            <span>Async JavaScript</span>
+                        </div>
+                        <a href="javascript-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+
+                <!-- Python Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>Python Tutorial</h3>
+                        <p>Learn Python programming for web development, data science, and more.</p>
+                        <div class="tutorial-topics">
+                            <span>Python Basics</span>
+                            <span>Data Structures</span>
+                            <span>File Handling</span>
+                            <span>OOP in Python</span>
+                        </div>
+                        <a href="python-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+
+                <!-- Java Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>Java Tutorial</h3>
+                        <p>Master Java programming for enterprise applications and Android development.</p>
+                        <div class="tutorial-topics">
+                            <span>Java Basics</span>
+                            <span>OOP</span>
+                            <span>Collections</span>
+                            <span>Multithreading</span>
+                        </div>
+                        <a href="java-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+
+                <!-- C++ Tutorial -->
+                <div class="tutorial-card">
+                    <div class="tutorial-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>C++ Tutorial</h3>
+                        <p>Learn C++ for systems programming, game development, and high-performance applications.</p>
+                        <div class="tutorial-topics">
+                            <span>C++ Basics</span>
+                            <span>OOP in C++</span>
+                            <span>STL</span>
+                            <span>Memory Management</span>
+                        </div>
+                        <a href="cpp-tutorial.html" class="btn tutorial-btn">Start Tutorial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="roadmap-section" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <h2>Computer Science Learning Path</h2>
+                <p>Follow this roadmap to build your computer science knowledge from basics to advanced</p>
+            </div>
+            <div class="roadmap-container">
+                <div class="roadmap-timeline">
+                    <!-- Level 1: Basics -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 1: Programming Basics</h3>
+                                <span class="stage">Beginner</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Start with the fundamentals of programming and computer science principles.</p>
+                                <ul>
+                                    <li>Programming fundamentals (variables, data types, control flow)</li>
+                                    <li>Basic problem-solving and algorithms</li>
+                                    <li>Introduction to HTML, CSS, and JavaScript</li>
+                                    <li>Computer organization basics</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 2: Intermediate -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 2: Data Structures & Algorithms</h3>
+                                <span class="stage">Intermediate</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Deepen your understanding with data structures and algorithm design.</p>
+                                <ul>
+                                    <li>Arrays, linked lists, stacks, queues</li>
+                                    <li>Trees, graphs, hash tables</li>
+                                    <li>Searching and sorting algorithms</li>
+                                    <li>Algorithm analysis and Big O notation</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 3: Web & Databases -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 3: Web Development & Databases</h3>
+                                <span class="stage">Intermediate</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Learn to build dynamic websites and manage data effectively.</p>
+                                <ul>
+                                    <li>Front-end development with HTML, CSS, JavaScript</li>
+                                    <li>Responsive design and frameworks</li>
+                                    <li>Back-end development and APIs</li>
+                                    <li>Database design and SQL</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 4: Systems -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 4: Systems Programming</h3>
+                                <span class="stage">Advanced</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Dive into the lower-level aspects of computing and system design.</p>
+                                <ul>
+                                    <li>Operating systems principles</li>
+                                    <li>Computer networking</li>
+                                    <li>Computer architecture</li>
+                                    <li>System programming</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 5: Advanced -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 5: Advanced Topics</h3>
+                                <span class="stage">Advanced</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Explore specialized areas in computer science.</p>
+                                <ul>
+                                    <li>Machine learning and artificial intelligence</li>
+                                    <li>Cybersecurity</li>
+                                    <li>Distributed systems</li>
+                                    <li>Compiler design</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Level 6: Specialization -->
+                    <div class="roadmap-item">
+                        <div class="roadmap-content">
+                            <div class="roadmap-title">
+                                <h3>Level 6: Projects & Specialization</h3>
+                                <span class="stage">Expert</span>
+                            </div>
+                            <div class="roadmap-details">
+                                <p>Build substantial projects and specialize in your area of interest.</p>
+                                <ul>
+                                    <li>Capstone projects</li>
+                                    <li>Open source contributions</li>
+                                    <li>Specialization in chosen field</li>
+                                    <li>Industry preparation</li>
+                                </ul>
+                                <div class="roadmap-resources">
+                                    <a href="#" class="resource-link"><i class="fas fa-book"></i> Recommended Courses</a>
+                                    <a href="#" class="resource-link"><i class="fas fa-code"></i> Practice Exercises</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <h2>Interactive Learning Tools</h2>
+                <p>Practice coding and test your knowledge with these interactive tools</p>
+            </div>
+            <div class="tools-container">
+                <!-- Code Editor -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3>Code Playground</h3>
+                        <div class="tool-tabs">
+                            <button class="tool-tab active" data-tab="html">HTML</button>
+                            <button class="tool-tab" data-tab="css">CSS</button>
+                            <button class="tool-tab" data-tab="js">JS</button>
+                        </div>
+                    </div>
+                    <div class="code-area">
+                        <div class="code-editor" id="code-editor">
+                            <textarea id="code-input" placeholder="Write your code here..."></textarea>
+                        </div>
+                        <div class="code-preview">
+                            <div class="preview-header">
+                                <span>Result</span>
+                                <button id="run-code-btn">Run</button>
+                            </div>
+                            <div class="preview-frame">
+                                <iframe id="code-output"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quiz Tool -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <h3>CS Quiz</h3>
+                    </div>
+                    <div class="quiz-container" id="quiz-container">
+                        <div class="quiz-question" id="quiz-question">
+                            <h4>Which data structure operates on a LIFO basis?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" id="option1" name="quiz" value="1">
+                                    <label for="option1">Queue</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" id="option2" name="quiz" value="2">
+                                    <label for="option2">Stack</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" id="option3" name="quiz" value="3">
+                                    <label for="option3">Linked List</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" id="option4" name="quiz" value="4">
+                                    <label for="option4">Tree</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-controls">
+                            <button id="check-answer">Check Answer</button>
+                            <button id="next-question">Next Question</button>
+                        </div>
+                        <div class="quiz-result" id="quiz-result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-title">Courses</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="200">0</div>
+                    <div class="stat-title">Tutorials</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="10000">0</div>
+                    <div class="stat-title">Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-title">Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Student Success Stories</h2>
+                <p>Hear from our students who have successfully learned computer science</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The structured learning path helped me go from a complete beginner to landing a job as a front-end developer in just 8 months. The interactive coding exercises were particularly helpful."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://pbs.twimg.com/profile_images/1884105886773452800/jMD6x74W_400x400.jpg" alt="Student 1">
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>Front-end Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"I was struggling with data structures and algorithms for my college exams, but after following the courses here, I not only passed my exams but also developed a deep understanding of the concepts."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-Wud6CYNq5aHydslff-iRVX7R55AggOiQw&s" alt="Student 2">
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>Computer Science Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The advanced topics section helped me prepare for my graduate studies in artificial intelligence. The practical examples and projects gave me a solid foundation to build upon."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://as2.ftcdn.net/jpg/01/97/59/57/1000_F_197595700_tmk81M1T6HpzfSFWCoWHiDIzBonMOu97.jpg" alt="Student 3">
+                        <div class="author-info">
+                            <h4>Arjun Singh</h4>
+                            <p>ML Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="testimonial-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with Latest AP Trends</h2>
+                <p>Subscribe to our newsletter for the latest computer science resources, tutorials, and opportunities</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Have questions or suggestions? Reach out to our team</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject">
+                                <option value="general">General Inquiry</option>
+                                <option value="content">Content Request</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>123 Education Street, Learning City</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email Address</h3>
+                            <p>contact@APacademy.com</p>
+                        </div>
+                    </div>
+                    <div class="social-media">
+                        <h3>Connect With Us</h3>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>About AP Academy</h3>
+                <p>AP Academy is a comprehensive computer science learning platform dedicated to providing high-quality educational resources for students at all levels - from beginners to advanced learners.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#tutorials">Tutorials</a></li>
+                    <li><a href="#roadmap">Learning Path</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-courses">
+                <h3>Popular Courses</h3>
+                <ul>
+                    <li><a href="#">Programming Fundamentals</a></li>
+                    <li><a href="#">Data Structures</a></li>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Machine Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> contact@APacademy.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AP Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="12.js"></script>
+</body>
+</html>
